@@ -1,0 +1,5 @@
+name: 'CrossServerChat'
+main: 'dev.crossserverchat.bungee.CrossServerChatBungee'
+version: '${version}'
+author: 'CrossServerChat'
+description: ${description}

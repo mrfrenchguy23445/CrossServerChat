@@ -1,0 +1,64 @@
+# =====================================================================
+#  CrossServerChat - messages
+#  Supports MiniMessage and legacy colour codes (see config.yml).
+#  %plugin-prefix% is replaced with the prefix below.
+# =====================================================================
+
+plugin-prefix: "&8[<gradient:#00E5FF:#7B61FF><bold>CrossServerChat</bold></gradient>&8]&r "
+
+command:
+  unknown: "%plugin-prefix%&cUnknown subcommand '&e%sub%&c'."
+  no-permission: "%plugin-prefix%&cYou do not have permission to do that."
+  must-be-player: "%plugin-prefix%&cYou must be a player to do that."
+  player-not-found: "%plugin-prefix%&cThat player is not online."
+  reload: "%plugin-prefix%&aConfiguration reloaded."
+  broadcast-usage: "%plugin-prefix%&cUsage: /csc broadcast <message>"
+  whisper-usage: "%plugin-prefix%&cUsage: /csc msg <player> <message>"
+  reply-usage: "%plugin-prefix%&cUsage: /csc reply <message>"
+  mute-usage: "%plugin-prefix%&cUsage: /csc mute <player> [time] [reason]"
+  unmute-usage: "%plugin-prefix%&cUsage: /csc unmute <player>"
+  mute-done: "%plugin-prefix%&cMuted &e%player%&c for &e%duration%&c."
+  mute-broadcast: "%plugin-prefix%&c%player% &7has been muted (&f%duration%&7)."
+  unmute-none: "%plugin-prefix%&cThat player is not muted."
+  unmute-done: "%plugin-prefix%&aUnmuted &e%player%&a."
+  ignore-usage: "%plugin-prefix%&cUsage: /csc ignore <player>"
+  ignore-added: "%plugin-prefix%&7Now ignoring &e%player%&7."
+  ignore-removed: "%plugin-prefix%&7No longer ignoring &e%player%&7."
+  spy-on: "%plugin-prefix%&aSocial spy enabled."
+  spy-off: "%plugin-prefix%&cSocial spy disabled."
+  chatlock-usage: "%plugin-prefix%&cUsage: /csc chatlock <lock|unlock> [all|server]"
+  chatlock-console: "%plugin-prefix%&cConsole must specify a server or 'all'."
+  chatlock-locked-all: "%plugin-prefix%&6all servers &cwill no longer send proxy chat."
+  chatlock-unlocked-all: "%plugin-prefix%&6all servers &awill now send proxy chat."
+  chatlock-locked-single: "%plugin-prefix%&6this server &cwill no longer send proxy chat."
+  chatlock-unlocked-single: "%plugin-prefix%&6this server &awill now send proxy chat."
+  channel-list: "%plugin-prefix%&7Channels: %channels%"
+  channel-unknown: "%plugin-prefix%&cUnknown channel '&e%channel%&c'."
+  channel-set: "%plugin-prefix%&7You are now chatting in &e%channel%&7."
+  toggle-on: "%plugin-prefix%&aProxy chat enabled."
+  toggle-off: "%plugin-prefix%&cProxy chat disabled (local only)."
+  history-header: "&8&m        &r &7Last %amount% network messages &8&m        &r"
+
+chat:
+  locked: "%plugin-prefix%&cChat is currently locked."
+  cooldown: "%plugin-prefix%&cPlease wait &e%time%&c before chatting again."
+  duplicate: "%plugin-prefix%&cYou already sent that message."
+  flooding: "%plugin-prefix%&cYou are sending messages too quickly."
+  caps: "%plugin-prefix%&cPlease do not shout."
+  no-channel-permission: "%plugin-prefix%&cYou do not have access to that channel."
+
+channel:
+  no-permission: "%plugin-prefix%&cYou do not have access to that channel."
+
+mute:
+  blocked: "&cYou are muted for &e%duration%&c: &f%reason%"
+
+filter:
+  blocked: "%plugin-prefix%&cThat message is not allowed."
+  notify: "&8[&cFILTER&8] &7%player% &7tried to say: &f%raw% &8(&7%rule%&8)"
+
+whisper:
+  no-player: "%plugin-prefix%&cThat player is not online."
+  self: "%plugin-prefix%&cYou cannot message yourself."
+  ignored: "%plugin-prefix%&cThat player is ignoring you."
+  no-reply: "%plugin-prefix%&cYou have nobody to reply to."

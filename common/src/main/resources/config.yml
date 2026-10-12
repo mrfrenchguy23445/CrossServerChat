@@ -1,0 +1,215 @@
+# =====================================================================
+#  CrossServerChat - configuration
+#  Works on BungeeCord / Waterfall and Velocity.
+#
+#  Supports BOTH MiniMessage tags ( <red>, <#ff0000>, <gradient:...> )
+#  and legacy colour codes ( &c, &#ff0000, &x&f&f&0&0&0&0 ).
+# =====================================================================
+
+# ---------------------------------------------------------------------
+#  Chat
+# ---------------------------------------------------------------------
+chat:
+  # Master switch. When false the plugin never touches chat.
+  enabled: true
+  # Channel used by players who have not picked one with /csc channel.
+  default-channel: global
+  # Allow players with crossserverchat.colors to use &-codes in chat.
+  allow-player-colors: false
+  # Allow players with crossserverchat.minimessage to use MiniMessage tags.
+  allow-player-mini-message: false
+  # When true, only players with `crossserverchat.chat` may send network chat
+  # (others fall back to their server's local chat).
+  require-chat-permission: false
+  # When true, only players with `crossserverchat.read` receive network chat.
+  require-read-permission: false
+  # Mirror rendered chat to the proxy console.
+  send-to-console: true
+  # Append rendered chat to a log file in the plugin data folder.
+  log-to-file: true
+  log-file: chat.log
+  # How many recent messages /csc history can replay.
+  history-size: 100
+  mentions:
+    enabled: true
+    # Played to the mentioned player.
+    sound: minecraft:block.note_block.pling
+    # How the @mention is highlighted inside the message.
+    format: "&e&l@%player%"
+
+# ---------------------------------------------------------------------
+#  Channels - a channel decides WHO receives a message.
+#    scope: GLOBAL  -> every server
+#           GROUP   -> only the servers in `group` below
+#           SERVER  -> only the sender's own server
+# ---------------------------------------------------------------------
+channels:
+  global:
+    enabled: true
+    permission: ""
+    format: "&8[&3%server%&8] &7%prefix%&e%player% &9» &7%message%"
+    scope: GLOBAL
+    cooldown-millis: 0
+    log-console: true
+    discord: true
+    aliases: [ g ]
+  local:
+    enabled: true
+    permission: ""
+    format: "&8[&a&lL&8] &7%player% &8» &f%message%"
+    scope: SERVER
+    cooldown-millis: 0
+    log-console: true
+    discord: false
+    aliases: [ l, s ]
+  staff:
+    enabled: true
+    permission: crossserverchat.channel.staff
+    format: "&8[&c&lSTAFF&8] &7%server% &c%player% &8» &f%message%"
+    scope: GLOBAL
+    cooldown-millis: 0
+    log-console: true
+    discord: false
+    aliases: [ sc ]
+
+# ---------------------------------------------------------------------
+#  Per-permission chat formats. Highest priority that the player has
+#  permission for (and whose channel matches) wins, otherwise the
+#  channel's own format is used.
+# ---------------------------------------------------------------------
+formats:
+  - priority: 100
+    permission: crossserverchat.format.admin
+    format: "&8[&c&lADMIN&8] &8[&3%server%&8] &7%prefix%&c%player% &8» &f%message%"
+    channel: ""
+  - priority: 50
+    permission: crossserverchat.format.vip
+    format: "&8[&6VIP&8] &8[&3%server%&8] &7%prefix%&e%player% &8» &f%message%"
+    channel: ""
+
+# ---------------------------------------------------------------------
+#  "Connect and separate" - server groups and isolated servers.
+#  A server that belongs to a group only sees chat from that group.
+# ---------------------------------------------------------------------
+server-groups:
+  survival:
+    - survival
+    - survival_nether
+  skyblock:
+    - skyblock
+    - skyblock_island
+
+# Servers listed here are isolated: their chat stays on that server and
+# they do not receive other servers' chat (unless in a server-group).
+# Set separated-mode.whitelist to true to INVERT this list.
+separated-servers: []
+separated-mode:
+  whitelist: false
+
+# Pretty names shown wherever %server% is used.
+aliases:
+  survival: Survival
+  survival_nether: Survival Nether
+  skyblock: SkyBlock
+
+# ---------------------------------------------------------------------
+#  Join / leave / switch messages (cross-server)
+# ---------------------------------------------------------------------
+join-leave:
+  join:
+    enabled: true
+    message: "&8[&a+&8] &e%player% &7joined &8(&f%server%&8)&7. &8(&f%online%&7 online)"
+    first-join: "&8[&a+&8] &d&lNEW! &e%player% &djoined for the first time! &8(&f%online%&7 online)"
+  leave:
+    enabled: true
+    message: "&8[&c-&8] &e%player% &7left &8(&f%server%&8)&7."
+  switch:
+    enabled: true
+    message: "&8[&b⇄&8] &e%player% &7moved from &c%from% &7to &a%to%&7."
+  send-to-console: true
+
+# ---------------------------------------------------------------------
+#  Chat filters
+# ---------------------------------------------------------------------
+filters:
+  # Minimum time between messages (per player). 0 disables.
+  cooldown-millis: 1000
+  anti-spam:
+    # Block the same message repeated inside this window (0 disables).
+    duplicate-window-seconds: 10
+    duplicate-block: true
+    # Block messages that are more than this % upper-case.
+    max-caps-percent: 70
+    min-length-for-caps: 6
+    rate:
+      max-messages: 5
+      window-seconds: 3
+  rules:
+    word-filter:
+      enabled: true
+      # true = cancel the message, false = replace the words with `replacement`
+      block: false
+      replacement: "***"
+      notify-staff: true
+      message: "%plugin-prefix% &cThat word is not allowed."
+      words:
+        - badword
+        - anotherbadword
+      regex: []
+    anti-advert:
+      enabled: true
+      block: true
+      notify-staff: true
+      message: "%plugin-prefix% &cAdvertising is not allowed."
+      replacement: "***"
+      regex:
+        - "(?i)(https?://|www\\.)\\S+"
+        - "(?i)\\b(?:\\d{1,3}\\.){3}\\d{1,3}(?::\\d+)?\\b"
+
+# ---------------------------------------------------------------------
+#  Private messages
+# ---------------------------------------------------------------------
+whisper:
+  send: "&8[&dyou &7→ &d%receiver%&8] &f%message%"
+  receive: "&8[&d%sender% &7→ &dyou&8] &f%message%"
+  social-spy: "&8[&cSPY&8] &7%sender% &7→ &7%receiver%&7: &f%message%"
+  error-no-player: "%plugin-prefix% &cThat player is not online."
+  error-self: "%plugin-prefix% &cYou cannot message yourself."
+
+# ---------------------------------------------------------------------
+#  Broadcast (/csc broadcast)
+# ---------------------------------------------------------------------
+broadcast:
+  permission: crossserverchat.broadcast
+  format: "&8[&a&lBROADCAST&8] &6%message%"
+
+# ---------------------------------------------------------------------
+#  Mute defaults
+# ---------------------------------------------------------------------
+mute:
+  default-minutes: 30
+
+# ---------------------------------------------------------------------
+#  Discord webhook relay (one-way: Minecraft -> Discord)
+# ---------------------------------------------------------------------
+discord:
+  enabled: false
+  webhook-url: ""
+  username: CrossServerChat
+  avatar-url: ""
+  # Sent as a normal message.
+  chat-format: "**%server%** %player% » %message%"
+  join-format: "%player% joined (%server%)"
+  leave-format: "%player% left (%server%)"
+  switch-format: "%player% moved from %from% to %to%"
+  # Send as an embed instead of a plain message.
+  embed: false
+  embed-color: "#7B61FF"
+
+# ---------------------------------------------------------------------
+#  Plugin messaging transport (crossserverchat:main)
+#  Backend servers can send TYPE_INJECT payloads to broadcast a message
+#  and receive forwarded chat/join/leave events.
+# ---------------------------------------------------------------------
+plugin-messaging:
+  enabled: true
