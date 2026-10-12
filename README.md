@@ -37,6 +37,7 @@ does, and a lot more.
 - [LuckPerms](#luckperms)
 - [Plugin messaging API](#plugin-messaging-api)
 - [Project layout](#project-layout)
+- [Troubleshooting](#troubleshooting)
 
 ---
 
@@ -91,6 +92,9 @@ does, and a lot more.
    Ready-to-install jars are produced in `dist/`:
    - `dist/CrossServerChat-Bungee-1.0.0.jar`
    - `dist/CrossServerChat-Velocity-1.0.0.jar`
+
+   > Only these two files are plugins. Any other `.jar` under `build/` is an internal
+   > artifact and will **not** load on a proxy.
 
 2. **Install** the jar that matches your proxy into the proxy's `plugins/` folder
    (use the Bungee jar for BungeeCord/Waterfall, the Velocity jar for Velocity).
@@ -412,3 +416,20 @@ in `common/src/main/java/dev/crossserverchat/common/net/` if you want to reuse i
 ## License
 
 Provided as-is for use on your own network.
+
+---
+
+## Troubleshooting
+
+**`Could not load plugin ... java.lang.NullPointerException: Plugin must have a plugin.yml or bungee.yml`**
+
+You installed the wrong jar. Only the platform jars load on a proxy:
+
+| Proxy | Use this file | Contains |
+| --- | --- | --- |
+| BungeeCord / Waterfall | `dist/CrossServerChat-Bungee-1.0.0.jar` | `bungee.yml` |
+| Velocity | `dist/CrossServerChat-Velocity-1.0.0.jar` | `velocity-plugin.json` |
+
+A jar produced by the root project or the `common` module has no `bungee.yml`/
+`plugin.yml` and will fail with this error. Run `./gradlew clean build` and copy the
+matching file from `dist/`.
