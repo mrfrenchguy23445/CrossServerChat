@@ -16,7 +16,7 @@ dependencies {
 
     compileOnly("net.md-5:bungeecord-api:1.21-R0.4")
 
-    compileOnly("com.google.code.gson:gson:2.10.1")
+    compileOnly("com.google.code.gson:gson:2.15.0")
     compileOnly("org.yaml:snakeyaml:2.2")
 
     // Adventure is needed to *compile* the Bungee sources (the shared module
