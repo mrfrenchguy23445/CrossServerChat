@@ -2,7 +2,7 @@ plugins {
     java
 }
 
-val adventureVersion = "4.17.0"
+val adventureVersion = "5.2.0"
 
 // BungeeCord ships no Adventure on its classpath, so we bundle it directly into
 // the plugin jar (no relocation is needed - there is nothing to conflict with).

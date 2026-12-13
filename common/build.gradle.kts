@@ -2,7 +2,7 @@ plugins {
     java
 }
 
-val adventureVersion = "4.17.0"
+val adventureVersion = "5.2.0"
 
 dependencies {
     compileOnly("net.kyori:adventure-api:$adventureVersion")
