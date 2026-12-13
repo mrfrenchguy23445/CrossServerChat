@@ -1,5 +1,7 @@
 # CrossServerChat
 
+[![Build](https://github.com/mrfrenchguy23445/CrossServerChat/actions/workflows/build.yml/badge.svg?branch=main)](https://github.com/mrfrenchguy23445/CrossServerChat/actions/workflows/build.yml)
+
 ![Java 17+](https://img.shields.io/badge/Java-17%2B-blue)
 ![BungeeCord](https://img.shields.io/badge/BungeeCord-1.21--R0.4%2B-yellow)
 ![Velocity](https://img.shields.io/badge/Velocity-3.4.0%2B-00c8ff)
